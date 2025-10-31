@@ -1,0 +1,37 @@
+server:
+  port: "8091"
+  mode: "debug"
+
+minio:
+  endpoint: "localhost:9000"
+  access_key_id: "minioadmin"
+  secret_access_key: "minioadmin"
+  use_ssl: false
+  bucket_name: "images"
+  region: "us-east-1"
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "password"
+  dbname: "image_service"
+  sslmode: "disable"
+
+jwt:
+  secret: "your-secret-key-change-in-production"
+  expiration: 3600
+
+# Image processing settings
+image:
+  max_size: 10485760  # 10MB
+  allowed_formats: ["jpg", "jpeg", "png", "gif", "webp"]
+  max_width: 4096
+  max_height: 4096
+  quality: 90
+
+# Storage settings
+storage:
+  temp_dir: "/tmp/images"
+  cleanup_interval: "24h"
+  max_age: "720h"  # 30 days
